@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeakWell — English Speaking &amp; Communication Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">SW</div>
+        <div>
+          <span class="brand-name">SpeakWell</span>
+          <span class="brand-tag">English &amp; Communication Coach</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main Modules">
+        <button class="nav-btn active" data-tab="fixer">Daily Talk &amp; Error Fixer</button>
+        <button class="nav-btn" data-tab="practice">Pronunciation</button>
+        <button class="nav-btn" data-tab="roleplay">Role-Play</button>
+        <button class="nav-btn" data-tab="upgrades">Better English</button>
+        <button class="nav-btn" data-tab="fluency">Fluency Lab</button>
+      </nav>
+
+      <div class="topbar-stats">
+        <div class="stat-pill" title="Phrases practiced">
+          <span class="stat-label">Practiced</span>
+          <strong id="stat-practiced">0</strong>
+        </div>
+        <div class="stat-pill" title="Average pronunciation match">
+          <span class="stat-label">Avg Score</span>
+          <strong id="stat-score">—</strong>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="Toggle dark/light mode" aria-label="Toggle theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Hero Banner -->
+      <section class="hero-card">
+        <div class="hero-text">
+          <span class="badge">Interactive Voice &amp; Communication Studio</span>
+          <h1>Speak English Clearly, Naturally, and Confidently</h1>
+          <p>
+            Practice daily conversations, fix grammar mistakes automatically, rehearse real-world scenarios,
+            and improve pronunciation with instant feedback.
+          </p>
+        </div>
+        <div class="hero-controls">
+          <div class="voice-setting">
+            <label for="voice-select">Coach Voice</label>
+            <select id="voice-select"></select>
+          </div>
+          <div class="voice-setting">
+            <label for="speed-select">Speaking Speed</label>
+            <select id="speed-select">
+              <option value="0.75">0.75x (Slow &amp; Clear)</option>
+              <option value="0.95" selected>0.95x (Natural)</option>
+              <option value="1.15">1.15x (Fast)</option>
+            </select>
+          </div>
+          <p class="mic-status" id="mic-support-note"></p>
+        </div>
+      </section>
+
+      <!-- TAB 0: Daily Talk & Error Fixer -->
+      <section id="tab-fixer" class="tab-panel active">
+        <div class="panel-header">
+          <div>
+            <h2>Daily Conversation &amp; Error Fixer</h2>
+            <p>Speak or type any daily English sentence. If there is a grammar or phrasing mistake, we fix it and explain why.</p>
+          </div>
+          <div class="category-pills" id="fixer-examples-bar"></div>
+        </div>
+
+        <div class="practice-grid">
+          <div class="card fixer-card">
+            <label for="fixer-input" class="builder-label">Speak or type what you want to say in daily conversation:</label>
+            <textarea
+              id="fixer-input"
+              rows="3"
+              placeholder="Example: Myself Rahul, yesterday I go to market and I am having two brothers..."
+            ></textarea>
+
+            <div class="action-row">
+              <button class="btn btn-accent" id="fixer-mic-btn">🎙️ Speak Sentence</button>
+              <button class="btn btn-primary" id="fixer-check-btn">✨ Check &amp; Fix My English</button>
+              <button class="btn btn-ghost" id="fixer-clear-btn">Clear</button>
+            </div>
+
+            <div class="fixer-result hidden" id="fixer-result">
+              <div class="fixer-compare">
+                <div class="upgrade-row upgrade-avoid">
+                  <span class="upgrade-tag">What You Said</span>
+                  <div id="fixer-original"></div>
+                </div>
+                <div class="upgrade-row upgrade-better">
+                  <div>
+                    <span class="upgrade-tag" id="fixer-status-tag">Corrected &amp; Natural English</span>
+                    <div id="fixer-corrected" class="corrected-text"></div>
+                  </div>
+                  <button class="btn btn-secondary" id="fixer-listen-btn" title="Listen to corrected sentence">🔊</button>
+                </div>
+              </div>
+
+              <div class="fixer-explanations">
+                <h4>What Was Fixed &amp; Why</h4>
+                <ul id="fixer-reasons" class="reason-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card tips-sidebar">
+            <h3>Daily Conversation Quick Starters</h3>
+            <p class="muted" style="margin-bottom: 12px;">Click any daily situation to listen and practice natural phrasing:</p>
+            <div id="daily-starters-list" class="daily-starters"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 1: Pronunciation & Shadowing -->
+      <section id="tab-practice" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Pronunciation &amp; Shadowing Studio</h2>
+            <p>Listen to the native phrasing, shadow it aloud, and check your word accuracy.</p>
+          </div>
+          <div class="category-pills" id="practice-categories"></div>
+        </div>
+
+        <div class="practice-grid">
+          <div class="card phrase-card">
+            <div class="phrase-meta">
+              <span class="chip" id="phrase-category-chip">Daily</span>
+              <span class="phrase-counter" id="phrase-counter">1 / 5</span>
+            </div>
+
+            <blockquote class="target-sentence" id="target-sentence">
+              Loading phrase...
+            </blockquote>
+
+            <div class="phonetic-tip" id="phonetic-tip"></div>
+
+            <div class="action-row">
+              <button class="btn btn-primary" id="listen-btn">🔊 Listen</button>
+              <button class="btn btn-secondary" id="listen-slow-btn">🐢 Slow (0.7x)</button>
+              <button class="btn btn-accent" id="speak-btn">🎙️ Speak &amp; Check</button>
+            </div>
+
+            <div class="speech-result hidden" id="speech-result">
+              <div class="result-header">
+                <span class="result-label">What we heard:</span>
+                <span class="score-badge" id="accuracy-badge">0%</span>
+              </div>
+              <p class="transcript-text" id="transcript-text"></p>
+              <div class="word-diff" id="word-diff"></div>
+            </div>
+
+            <div class="card-footer">
+              <button class="btn btn-ghost" id="prev-phrase-btn">← Previous</button>
+              <button class="btn btn-ghost" id="next-phrase-btn">Next →</button>
+            </div>
+          </div>
+
+          <aside class="card tips-sidebar">
+            <h3>How to Practice Effectively</h3>
+            <ul class="tip-list">
+              <li><strong>Shadowing:</strong> Click <em>Listen</em>, then speak immediately along with the rhythm and pauses.</li>
+              <li><strong>Word Stress:</strong> Emphasize key nouns and verbs rather than speaking every word flatly.</li>
+              <li><strong>Pacing:</strong> Speaking 10% slower makes you sound more confident and easier to understand.</li>
+              <li><strong>Breathing:</strong> Pause briefly at commas and periods instead of filling silence with "um" or "uh".</li>
+            </ul>
+            <div class="mini-progress">
+              <div class="mini-progress-header">
+                <span>Session Progress</span>
+                <span id="session-count-label">0 phrases</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="session-progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: Role-Play Scenarios -->
+      <section id="tab-roleplay" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Real-World Conversation Role-Play</h2>
+            <p>Choose a scenario, listen to the prompt, and practice responding naturally.</p>
+          </div>
+          <div class="scenario-selector">
+            <label for="scenario-select">Scenario:</label>
+            <select id="scenario-select"></select>
+          </div>
+        </div>
+
+        <div class="roleplay-layout">
+          <div class="card chat-card">
+            <div class="chat-header">
+              <div>
+                <h3 id="scenario-title">Job Interview</h3>
+                <p id="scenario-goal" class="muted"></p>
+              </div>
+              <button class="btn btn-ghost" id="reset-scenario-btn">↻ Restart</button>
+            </div>
+
+            <div class="chat-feed" id="chat-feed"></div>
+
+            <div class="response-builder" id="response-builder">
+              <div class="builder-label">Choose a natural response or speak/type your own:</div>
+              <div class="suggested-replies" id="suggested-replies"></div>
+
+              <div class="custom-reply-row">
+                <input
+                  type="text"
+                  id="custom-reply-input"
+                  placeholder="Type your own response or use mic..."
+                  autocomplete="off"
+                />
+                <button class="btn btn-secondary" id="roleplay-mic-btn" title="Speak your reply">🎙️</button>
+                <button class="btn btn-primary" id="send-reply-btn">Send</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card coach-notes-card">
+            <h3>Communication Coach Notes</h3>
+            <div id="coach-feedback-box" class="coach-feedback">
+              Select a scenario and reply to get tips on tone, clarity, and phrasing.
+            </div>
+            <div class="prep-framework">
+              <h4>PREP Framework for Clear Answers</h4>
+              <ol>
+                <li><strong>P — Point:</strong> State your main answer clearly first.</li>
+                <li><strong>R — Reason:</strong> Explain why in one short sentence.</li>
+                <li><strong>E — Example:</strong> Give a concrete example or result.</li>
+                <li><strong>P — Point:</strong> Wrap up concisely.</li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: Better English -->
+      <section id="tab-upgrades" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Upgrade Your English</h2>
+            <p>Replace common awkward or overly literal phrases with natural, professional English.</p>
+          </div>
+          <div class="filter-row">
+            <input type="search" id="upgrade-search" placeholder="Search phrases (e.g. meeting, email, polite)..." />
+          </div>
+        </div>
+
+        <div class="upgrades-grid" id="upgrades-grid"></div>
+      </section>
+
+      <!-- TAB 4: Fluency Lab -->
+      <section id="tab-fluency" class="tab-panel">
+        <div class="fluency-grid">
+          <div class="card timer-card">
+            <div class="card-top">
+              <h2>60-Second Impromptu Speaking</h2>
+              <p class="muted">Build confidence thinking and speaking in English without scripting.</p>
+            </div>
+
+            <div class="prompt-box">
+              <span class="chip">Speaking Prompt</span>
+              <p id="impromptu-prompt">Click "New Prompt" to get a topic.</p>
+              <button class="btn btn-ghost" id="new-prompt-btn">🎲 New Prompt</button>
+            </div>
+
+            <div class="timer-display">
+              <div class="timer-ring">
+                <span id="timer-seconds">60</span>
+                <small>sec</small>
+              </div>
+              <div class="timer-actions">
+                <button class="btn btn-primary" id="start-timer-btn">▶ Start 60s Drill</button>
+                <button class="btn btn-secondary" id="reset-timer-btn">Reset</button>
+              </div>
+            </div>
+
+            <div class="self-check">
+              <h4>Self-Check After Speaking</h4>
+              <label><input type="checkbox" /> I stated my main point in the first 10 seconds</label>
+              <label><input type="checkbox" /> I paused instead of saying "um", "uh", or "like"</label>
+              <label><input type="checkbox" /> I gave at least one specific example</label>
+              <label><input type="checkbox" /> I ended with a clear closing sentence</label>
+            </div>
+          </div>
+
+          <div class="card vocab-card">
+            <div class="card-top">
+              <h2>High-Impact Communication Phrases</h2>
+              <p class="muted">Essential expressions for meetings, clarity, and polite persuasion.</p>
+            </div>
+            <div class="vocab-list" id="vocab-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
